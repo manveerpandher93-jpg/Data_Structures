@@ -1,0 +1,178 @@
+#include <stdio.h>
+#define MAX 100
+
+// ---------- STACK IMPLEMENTATION ----------
+int stack[MAX];
+int top = -1;
+
+void push(int value) {
+    if (top == MAX - 1) {
+        printf("Stack Overflow\n");
+    } else {
+        stack[++top] = value;
+        printf("Pushed: %d\n", value);
+    }
+}
+
+void pop() {
+    if (top == -1) {
+        printf("Stack Underflow\n");
+    } else {
+        printf("Popped: %d\n", stack[top--]);
+    }
+}
+
+void displayStack() {
+    if (top == -1) {
+        printf("Stack is empty\n");
+    } else {
+        printf("Stack elements: ");
+        for (int i = top; i >= 0; i--) {
+            printf("%d ", stack[i]);
+        }
+        printf("\n");
+    }
+}
+
+// ---------- SORTING FUNCTIONS ----------
+
+void bubbleSort(int arr[], int n) {
+    int i, j, temp;
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+void insertionSort(int arr[], int n) {
+    int i, key, j;
+    for (i = 1; i < n; i++) {
+        key = arr[i];
+        j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+void selectionSort(int arr[], int n) {
+    int i, j, minIndex, temp;
+
+    for (i = 0; i < n - 1; i++) {
+        minIndex = i;
+
+        for (j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        temp = arr[minIndex];
+        arr[minIndex] = arr[i];
+        arr[i] = temp;
+    }
+}
+
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+
+// ---------- MAIN MENU ----------
+int main() {
+    int choice, value;
+    int arr[MAX], n, sortChoice;
+
+    while (1) {
+        printf("\n===== MAIN MENU =====\n");
+        printf("1. Stack Operations\n");
+        printf("2. Sorting Algorithms\n");
+        printf("3. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+        // STACK MENU
+        case 1:
+            while (1) {
+                printf("\n--- STACK MENU ---\n");
+                printf("1. Push\n2. Pop\n3. Display\n4. Back\n");
+                scanf("%d", &choice);
+
+                switch (choice) {
+                case 1:
+                    printf("Enter value: ");
+                    scanf("%d", &value);
+                    push(value);
+                    break;
+                case 2:
+                    pop();
+                    break;
+                case 3:
+                    displayStack();
+                    break;
+                case 4:
+                    goto mainMenu;
+                default:
+                    printf("Invalid choice\n");
+                }
+            }
+
+        // SORTING MENU
+        case 2:
+            printf("Enter number of elements: ");
+            scanf("%d", &n);
+
+            printf("Enter elements:\n");
+            for (int i = 0; i < n; i++)
+                scanf("%d", &arr[i]);
+
+            printf("\n1. Bubble Sort\n2. Insertion Sort\n3. Selection Sort\n");
+            printf("Choose sorting method: ");
+            scanf("%d", &sortChoice);
+
+            switch (sortChoice) {
+            case 1:
+                bubbleSort(arr, n);
+                printf("Sorted using Bubble Sort: ");
+                break;
+            case 2:
+                insertionSort(arr, n);
+                printf("Sorted using Insertion Sort: ");
+                break;
+            case 3:
+                selectionSort(arr, n);
+                printf("Sorted using Selection Sort: ");
+                break;
+            default:
+                printf("Invalid choice\n");
+                continue;
+            }
+
+            printArray(arr, n);
+            break;
+
+        case 3:
+            printf("Exiting...\n");
+            return 0;
+
+        default:
+            printf("Invalid choice\n");
+        }
+
+    mainMenu:
+        ;
+    }
+
+    return 0;
+}
